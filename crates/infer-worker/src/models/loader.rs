@@ -1772,6 +1772,7 @@ fn cast_bytes(src: &[u8], src_dt: DataType, dst: *mut u8, dst_dt: DataType, nume
             DataType::U8 => f64::from(src[i]),
             DataType::F8E5M2 => unreachable!("FP8 casts are rejected before conversion"),
             DataType::I8 => src[i] as i8 as f64,
+            DataType::Bool => f64::from(u8::from(src[i] != 0)),
             DataType::F8E4M3 => <Fp8E4m3 as infer_core::dtype::Dtype>::read_f64(&Fp8E4m3(src[i])),
         };
         unsafe {
@@ -1817,6 +1818,9 @@ fn cast_bytes(src: &[u8], src_dt: DataType, dst: *mut u8, dst_dt: DataType, nume
                 DataType::F8E5M2 => unreachable!("FP8 casts are rejected before conversion"),
                 DataType::I8 => {
                     *dst.add(i) = val as i8 as u8;
+                }
+                DataType::Bool => {
+                    *dst.add(i) = u8::from(val != 0.0);
                 }
                 DataType::F8E4M3 => {
                     *dst.add(i) = <Fp8E4m3 as infer_core::dtype::Dtype>::write_f64(val).0;

@@ -207,6 +207,8 @@ pub enum DataType {
     U32,
     I32,
     I8,
+    /// One byte per element: 0 is false, 1 is true.
+    Bool,
 }
 impl DataType {
     #[inline]
@@ -214,7 +216,7 @@ impl DataType {
         match self {
             DataType::F32 | DataType::I32 | DataType::U32 => 4,
             DataType::F16 | DataType::BF16 => 2,
-            DataType::F8E4M3 | DataType::F8E5M2 | DataType::I8 | DataType::U8 => 1,
+            DataType::F8E4M3 | DataType::F8E5M2 | DataType::I8 | DataType::U8 | DataType::Bool => 1,
         }
     }
 

@@ -610,6 +610,7 @@ fn nccl_dtype<T: Dtype>() -> OpResult<ffi::ncclDataType_t> {
         DataType::I8 => Ok(ffi::ncclDataType_t::ncclInt8),
         DataType::U8 => Ok(ffi::ncclDataType_t::ncclUint8),
         DataType::U32 => Ok(ffi::ncclDataType_t::ncclUint32),
+        DataType::Bool => Err(OpError::Kernel("NCCL has no bool dtype".into())),
     }
 }
 

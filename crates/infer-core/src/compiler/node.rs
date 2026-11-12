@@ -1,11 +1,12 @@
 //! Device-independent computation-graph vocabulary.
 //!
-//! Nodes describe logical computation. Tensor metadata, physical storage,
-//! kernel selection, and execution belong to other layers.
+//! Nodes describe logical computation and the logical type of each result.
+//! Physical layout and storage, kernel selection, and execution belong to
+//! other layers.
 
 use smallvec::SmallVec;
 
-use super::Op;
+use super::{Op, TensorType};
 
 /// Identifies a node and its logical result within one graph.
 ///
@@ -23,15 +24,15 @@ pub struct ValueId(pub usize);
 /// operation node. Inputs, weights, and external resources are source nodes.
 ///
 /// This is an IR record, not a validated graph: a graph builder must check ID
-/// uniqueness, operation signatures, and dependency validity.
+/// uniqueness, operation signatures, result types, and dependency validity.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Node {
     pub id: ValueId,
-    /// Optional human-readable label, e.g. `layers.0.ffn.gate_up`.
-    /// Names need not be unique; references always use `ValueId`.
-    pub name: Option<String>,
     pub op: Op,
     pub inputs: SmallVec<[ValueId; 4]>,
+    /// Logical type of this node's result. Source nodes declare it; for other
+    /// nodes it must equal the type `op` produces from the input types.
+    pub ty: TensorType,
     /// Distinct nodes whose `inputs` contain this node's ID. Graph mutations
     /// must keep this reverse index consistent with the input edges.
     pub users: SmallVec<[ValueId; 4]>,

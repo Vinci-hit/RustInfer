@@ -133,6 +133,12 @@ mod tests {
     }
 
     #[test]
+    fn bool_is_one_byte_and_not_float() {
+        assert_eq!(DataType::Bool.size_in_bytes(), 1);
+        assert!(!DataType::Bool.is_float());
+    }
+
+    #[test]
     fn fp8_e4m3_has_distinct_storage_dtype() {
         assert_eq!(Fp8E4m3::DATA_TYPE, DataType::F8E4M3);
         assert_eq!(DataType::F8E4M3.size_in_bytes(), 1);
